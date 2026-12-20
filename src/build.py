@@ -115,23 +115,23 @@ page('how-i-work', 'How I work', body_html(hw['body']))
 
 # Work index + pages, with case-study cross links
 LABEL = {
- 'putting-data-to-work-with-ai': 'Data and AI',
+ 'taking-action-on-data': 'Acting on data',
  'helping-spread-ai-across-an-ecosystem': 'Spreading AI',
  'leveraging-shared-data': 'Shared data',
- 'entrepreneur-in-residence-and-embedded-operator': 'Hands-on operator',
+ 'embedded-operator': 'Hands-on operator',
  'benefits-of-systemic-collaboration': 'Systemic collaboration',
  'day-school-funder-advising': 'Day school funders',
 }
 REL = {  # interest -> case studies
- 'putting-data-to-work-with-ai': ['an-ai-enabled-admissions-crm', 'growing-enrollment-at-a-day-school'],
+ 'taking-action-on-data': ['an-ai-enabled-admissions-crm', 'growing-enrollment-at-a-day-school'],
  'helping-spread-ai-across-an-ecosystem': ['an-ai-enabled-admissions-crm'],
  'leveraging-shared-data': [],
- 'entrepreneur-in-residence-and-embedded-operator': ['growing-enrollment-at-a-day-school', 'helping-a-board-through-hard-choices', 'before-building-consumer-products'],
+ 'embedded-operator': ['growing-enrollment-at-a-day-school', 'helping-a-board-through-hard-choices', 'before-building-consumer-products'],
  'benefits-of-systemic-collaboration': ['facilitating-merger-conversations'],
  'day-school-funder-advising': ['growing-enrollment-at-a-day-school', 'helping-a-board-through-hard-choices', 'facilitating-merger-conversations'],
 }
 POST = {
- 'putting-data-to-work-with-ai': "Making AI Useful: A Place Jewish Organizations Could Start",
+ 'taking-action-on-data': "Making AI Useful: A Place Jewish Organizations Could Start",
  'helping-spread-ai-across-an-ecosystem': "Making AI Useful: A Place Jewish Organizations Could Start",
  'leveraging-shared-data': "Fueling the Funnel: How Jewish Organizations Can Surface New Prospects",
  'benefits-of-systemic-collaboration': "Breaking the negative scale cycle of Jewish institutions",
@@ -142,22 +142,27 @@ cshort = dict(zip([slug(t['tab']) for t in cases], list(cdesc.values())))
 wtitle = {slug(t['tab']): h1(t['body']) for t in work}
 def chips(ids):
     return '<div class="chips">' + ''.join(f'<a class="chip" href="#{i}">{html.escape(LABEL[i])}</a>' for i in ids) + '</div>'
+EXT = {  # interest -> case studies that live outside the site
+ 'leveraging-shared-data': [("Use cases for Jewish engagement data",
+   "How specific uses for engagement data, at central organizations and at the institutions themselves, make the case for collecting and analyzing it together.",
+   "https://arisussman.substack.com/p/use-cases-for-jewish-engagement-data")],
+}
 def mini(cid):
     return f'<a class="card" href="#{cid}"><h3>{html.escape(ctitle[cid])}</h3><p>{html.escape(cshort[cid])}</p><span class="more">Read the case study</span></a>'
 
 ICON = {
- 'putting-data-to-work-with-ai': '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ 'taking-action-on-data': '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
  'helping-spread-ai-across-an-ecosystem': '<circle cx="12" cy="12" r="2.5"/><circle cx="4" cy="5" r="1.8"/><circle cx="20" cy="5" r="1.8"/><circle cx="4" cy="19" r="1.8"/><circle cx="20" cy="19" r="1.8"/><path d="M10 10.3 5.4 6.3M14 10.3l4.6-4M10 13.7l-4.6 4M14 13.7l4.6 4"/>',
  'leveraging-shared-data': '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
- 'entrepreneur-in-residence-and-embedded-operator': '<path d="M14.5 5.5a4 4 0 0 0 4.9 5.2l-8.6 8.6a2.1 2.1 0 0 1-3-3l8.6-8.6a4 4 0 0 0-1.9-2.2z"/>',
+ 'embedded-operator': '<path d="M14.5 5.5a4 4 0 0 0 4.9 5.2l-8.6 8.6a2.1 2.1 0 0 1-3-3l8.6-8.6a4 4 0 0 0-1.9-2.2z"/>',
  'benefits-of-systemic-collaboration': '<path d="M4 6h5l3 6 3-6h5M12 12v8"/>',
  'day-school-funder-advising': '<path d="M3 10 12 4l9 6M5 10v9h14v-9M10 19v-5h4v5"/>',
 }
 SHORT = {
- 'putting-data-to-work-with-ai': ('Putting data to work with AI', 'Helping an organization get at the data it already has and act on it.'),
+ 'taking-action-on-data': ('Taking action on data', 'Helping an organization act on the data it already has, with AI as the enabler.'),
  'helping-spread-ai-across-an-ecosystem': ('Spreading AI across an ecosystem', 'Making AI stick inside organizations and across the funders around them.'),
  'leveraging-shared-data': ('Leveraging shared data', 'Building the communal data no single organization can build alone.'),
- 'entrepreneur-in-residence-and-embedded-operator': ('Entrepreneur in residence and embedded operator', 'Hands-on senior help for two to four organizations at a time.'),
+ 'embedded-operator': ('Embedded operator', 'Hands-on senior help that bridges skill gaps and builds new capabilities.'),
  'benefits-of-systemic-collaboration': ('Understanding the benefits of systemic collaboration', 'Making the case for shared services and mergers concrete.'),
  'day-school-funder-advising': ('Day school funder advising', 'Helping funders invest in day schools beyond affordability.'),
 }
@@ -170,8 +175,11 @@ for t, short in zip(work, list(wdesc.values())):
     title = h1(t['body'])
     wcards.append(row(pid))
     rel = ''
-    if REL[pid]:
-        rel += f'<h2>Relevant case studies</h2><div class="grid">{"".join(mini(c) for c in REL[pid])}</div>'
+    cards = ''.join(mini(c) for c in REL[pid]) + ''.join(
+        f'<a class="card" href="{u}"><h3>{html.escape(ti)}</h3><p>{html.escape(d)}</p><span class="more">Read on Substack</span></a>'
+        for ti, d, u in EXT.get(pid, []))
+    if cards:
+        rel += f'<h2>Relevant case studies</h2><div class="grid">{cards}</div>'
     if pid in POST:
         k = POST[pid]
         rel += f'<h2>Related writing</h2><p><a class="postlink" href="{LINKS[k]}">{html.escape(k)}</a></p>'
