@@ -198,7 +198,7 @@ about = body_html(by['About']['body'])
 page('about', 'About Ari', f'<div class="about"><img class="photo" src="ari.jpg" alt="Ari Sussman"><div>{about}</div></div>', wide=True)
 
 # Home
-home_paras = [b for b in by['Home']['body'].split('\n\n') if b.startswith('I spent') or b.startswith("I'm now figuring")]
+home_paras = [b for b in by['Home']['body'].split('\n\n') if b.startswith('The son of') or b.startswith("I'm now figuring")]
 home_paras = [p.replace(' This site is a way of laying out what I\'m good at, the kinds of work I\'m drawn to, and some examples of what that has looked like so far.', '') for p in home_paras]
 hw_heads = re.findall(r'^## (.+)$', hw['body'], re.M)[:4]
 posts = [k for k in list(LINKS)[:3]]
