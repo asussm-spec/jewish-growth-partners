@@ -202,7 +202,8 @@ page('case-studies', 'Case studies', f'<p class="intro">{html.escape(cintro)}</p
 page('writing', 'Writing and talks', body_html(by['Writing and talks']['body']))
 
 # About
-about = body_html(by['About']['body'])
+# The Doc still has an open [confirm: ...] at the end of this sentence; read cleanly until Ari fills it in.
+about = body_html(re.sub(r'cycles most days, plays music, and \[confirm:[^\]]*\]\.?', 'cycles most days and plays music.', by['About']['body']))
 page('about', 'About Ari', f'<div class="about"><img class="photo" src="ari.jpg" alt="Ari Sussman"><div>{about}</div></div>', wide=True)
 
 # Home
