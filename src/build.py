@@ -238,7 +238,7 @@ PARENT.update({slug(t['tab']): 'case-studies' for t in cases})
 
 doc = open(os.path.join(HERE, 'shell.html')).read()
 doc = open(os.path.join(HERE, 'shell.html')).read()
-views = (home + ''.join(pages.values()) + contact).replace('I describe it under Helping spread AI usage across an ecosystem.', 'I describe it under <a href="#helping-spread-ai-across-an-ecosystem">Helping spread AI usage across an ecosystem</a>.')
+views = home + ''.join(pages.values()) + contact
 doc = doc.replace('%%NAV%%', nav).replace('%%VIEWS%%', views).replace('%%PARENT%%', json.dumps(PARENT))
 import os
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
