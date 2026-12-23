@@ -21,6 +21,7 @@ LINKS = {
  "On growing Jewish Day Schools": "https://arisussman.substack.com/p/on-growing-jewish-day-schools",
  "From Insight to Action: A Case Study in Synagogue Engagement": "https://arisussman.substack.com/p/from-insight-to-action-a-case-study",
  "The Jewish leader as cultural anthropologist": "https://arisussman.substack.com/p/the-jewish-leader-as-cultural-anthropologist",
+ "Use cases for Jewish engagement data": "https://arisussman.substack.com/p/use-cases-for-jewish-engagement-data",
  "The Lauder Impact Initiative's approach to day school growth": "https://prizmah.app.box.com/s/1d4eunp6dn5mngenjbvkawnbax4f6mac",
  "Building toward systemic collaboration among day schools": "https://prizmah.app.box.com/s/1d4eunp6dn5mngenjbvkawnbax4f6mac",
 }
@@ -133,7 +134,7 @@ REL = {  # interest -> case studies
 POST = {
  'taking-action-on-data': "Making AI Useful: A Place Jewish Organizations Could Start",
  'helping-spread-ai-across-an-ecosystem': "Making AI Useful: A Place Jewish Organizations Could Start",
- 'leveraging-shared-data': "Fueling the Funnel: How Jewish Organizations Can Surface New Prospects",
+ 'leveraging-shared-data': ["Use cases for Jewish engagement data", "Fueling the Funnel: How Jewish Organizations Can Surface New Prospects"],
  'benefits-of-systemic-collaboration': "Breaking the negative scale cycle of Jewish institutions",
  'day-school-funder-advising': "On growing Jewish Day Schools",
 }
@@ -143,9 +144,6 @@ wtitle = {slug(t['tab']): h1(t['body']) for t in work}
 def chips(ids):
     return '<div class="chips">' + ''.join(f'<a class="chip" href="#{i}">{html.escape(LABEL[i])}</a>' for i in ids) + '</div>'
 EXT = {  # interest -> case studies that live outside the site
- 'leveraging-shared-data': [("Use cases for Jewish engagement data",
-   "How specific uses for engagement data, at central organizations and at the institutions themselves, make the case for collecting and analyzing it together.",
-   "https://arisussman.substack.com/p/use-cases-for-jewish-engagement-data")],
 }
 def mini(cid):
     return f'<a class="card" href="#{cid}"><h3>{html.escape(ctitle[cid])}</h3><p>{html.escape(cshort[cid])}</p><span class="more">Read the case study</span></a>'
@@ -181,8 +179,8 @@ for t, short in zip(work, list(wdesc.values())):
     if cards:
         rel += f'<h2>Relevant case studies</h2><div class="grid">{cards}</div>'
     if pid in POST:
-        k = POST[pid]
-        rel += f'<h2>Related writing</h2><p><a class="postlink" href="{LINKS[k]}">{html.escape(k)}</a></p>'
+        ks = POST[pid] if isinstance(POST[pid], list) else [POST[pid]]
+        rel += '<h2>Related writing</h2>' + ''.join(f'<p><a class="postlink" href="{LINKS[k]}">{html.escape(k)}</a></p>' for k in ks)
     page(pid, title, body_html(t['body']) + f'<div class="related">{rel}</div>', ('work', 'Interests'))
 wintro = re.search(r"^I don't think.*$", by["Work I'm interested in"]['body'], re.M).group(0)
 intro2 = "These are the kinds of work I'd like to do more of. Each page describes the problem as I see it, what I'd do, who it's for, and why I think I'm a good fit."
